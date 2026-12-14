@@ -39,8 +39,9 @@ itself, `emulator-5554` the emulator), and adb will refuse to guess. Pass
 chrome-cdp -s 127.0.0.1:5555 tabs
 ```
 
-Without `-s` it uses `$ANDROID_SERIAL`, or the only attached device, and
-otherwise says which serials exist.
+The long form is `--serial`. Without either it uses `$ANDROID_SERIAL`, or the
+only attached device, and otherwise fails with `more than one device: ..., ...`
+rather than guessing which one you meant.
 
 ## Picking the tab
 
@@ -134,7 +135,7 @@ keyboard without touching the page.
 | Enter does nothing | tab is `hidden` | `type`/`key` warn about this; target the tab that reports `visible`, or tap the field and type with `adb shell input text` |
 | `chrome-error://chromewebdata` | Chrome's network probe failed once | navigate again; the retry usually loads |
 | works, then stops after a while | `adb forward` died with the adb server | just run the command again; the port is re-resolved with `tcp:0` |
-| `cannot write /tmp/...` | Termux has no `/tmp` | write to `$TMPDIR` or the project directory |
+| `cannot write /tmp/...` | `/tmp` exists but the Termux app cannot write it (`Permission denied`) | write to `$TMPDIR` or the project directory |
 
 The forwarded local port is allocated by adb (`tcp:0`), remembered per serial in
 `~/.cache/chrome-cdp/forwards.json`, and printed by `chrome-cdp forward`. It is

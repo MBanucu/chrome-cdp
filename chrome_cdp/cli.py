@@ -211,8 +211,8 @@ def cmd_tap(args):
 def _write(path, data):
     """Write bytes, or explain why the path is not writable.
 
-    `/tmp` does not exist for a Termux app, so a path there fails with EACCES
-    rather than a helpful message; $TMPDIR or the cwd is what to use.
+    The Termux app cannot write `/tmp` (it exists, owned by another uid), so a
+    path there fails with EACCES; $TMPDIR or the cwd is what to use.
     """
     try:
         with open(path, "wb") as handle:
