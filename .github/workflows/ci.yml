@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  check:
+    name: check (${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      # The commands themselves need a phone with Chrome on it, so CI checks
+      # what does not: that every module compiles, that each subcommand builds
+      # its parser and answers --help, and that the parser puts -s and --tab
+      # where the command expects them.
+      - name: syntax
+        run: python3 -m compileall -q chrome_cdp tests
+
+      - name: unit tests
+        run: python3 -W error::ResourceWarning -m unittest discover -s tests -v
+
+      - name: --help
+        run: |
+          python3 -m chrome_cdp.cli --version
+          python3 -m chrome_cdp.cli --help
+          for verb in forward tabs eval go shot type key tap screencap; do
+            python3 -m chrome_cdp.cli "$verb" --help > /dev/null
+          done
+
+      - name: the commands refuse a missing verb instead of guessing
+        run: |
+          if python3 -m chrome_cdp.cli; then
+            echo "chrome-cdp with no verb exited 0"
+            exit 1
+          fi
+
+  package:
+    name: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: build and install the wheel
+        run: |
+          python3 -m pip install --upgrade build
+          python3 -m build
+          python3 -m pip install dist/*.whl
+          chrome-cdp --version

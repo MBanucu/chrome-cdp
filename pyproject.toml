@@ -8,6 +8,8 @@ dynamic = ["version"]
 description = "Drive Chrome on an Android device over adb and the DevTools Protocol, with no MCP server"
 readme = "README.md"
 requires-python = ">=3.9"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
 dependencies = []
 keywords = ["chrome", "android", "adb", "termux", "cdp", "devtools", "automation"]
 classifiers = [
