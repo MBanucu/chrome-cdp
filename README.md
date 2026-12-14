@@ -108,5 +108,8 @@ mkdir -p ~/.agents/skills
 ln -sfn ../../projects/chrome-cdp/.agents/skills/chrome-cdp ~/.agents/skills/chrome-cdp
 ```
 
-Once this repository is published, `npx skills add <owner>/chrome-cdp --skill
-chrome-cdp --yes` installs the same file.
+Or install it from GitHub:
+
+```sh
+npx skills add MBanucu/chrome-cdp --skill chrome-cdp --yes
+```
