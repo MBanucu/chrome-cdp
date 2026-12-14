@@ -10,9 +10,10 @@ the DevTools Protocol on the abstract Unix socket `@chrome_devtools_remote`;
 SELinux blocks every app uid from connecting to it, so `adb forward` carries it
 to a local TCP port and everything after that is plain HTTP and WebSocket.
 
-The command is `chrome-cdp` (installed from `~/projects/chrome-cdp`). One
-process per call, no daemon: `forward` is idempotent and every other command
-does it first.
+The command is `chrome-cdp`. It is installed on this phone from
+`~/projects/chrome-cdp`, and anywhere else it is
+`pip install git+https://github.com/MBanucu/chrome-cdp`. One process per call,
+no daemon: `forward` is idempotent and every other command does it first.
 
 ```sh
 chrome-cdp tabs                      # page targets: index, id, title, url
@@ -23,10 +24,11 @@ chrome-cdp screencap screen.png      # whole screen, for finding tap targets
 chrome-cdp tap 720 900               # device pixels, as seen in screencap
 ```
 
-If `chrome-cdp: command not found`, install it once:
+If `chrome-cdp: command not found`:
 
 ```sh
-pip install -e ~/projects/chrome-cdp
+pip install -e ~/projects/chrome-cdp            # this phone
+pip install git+https://github.com/MBanucu/chrome-cdp   # anywhere else
 ```
 
 ## Picking the device
